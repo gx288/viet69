@@ -11,6 +11,6 @@
   ],
   "CREDENTIALS_FILE": "credentials.json",
   "SHEET_ID": "1RWAd7HrgnzfRK9PpD5Zy7OHwMv6mfQh17jvqNWGHsaU",
-  "PROXY": "socks5://104.222.242.132:20118",
-  "LAST_CHECKPOINT_ID": "82818"
+  "PROXY": "socks5://70.186.144.39:1080",
+  "LAST_CHECKPOINT_ID": "82816"
 }
