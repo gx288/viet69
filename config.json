@@ -1,5 +1,5 @@
 {
-  "DOMAIN": "https://viet69.nz",
+  "DOMAIN": "https://viet69.limo",
   "NUM_THREADS": 20,
   "LIMIT_PAGES_NO_NEW": 10,
   "DETAIL_DELAY": 1,
@@ -11,6 +11,6 @@
   ],
   "CREDENTIALS_FILE": "credentials.json",
   "SHEET_ID": "1RWAd7HrgnzfRK9PpD5Zy7OHwMv6mfQh17jvqNWGHsaU",
-  "PROXY": "socks5://101.36.104.239:10808",
+  "PROXY": "http://46.70.177.130:6455",
   "LAST_CHECKPOINT_ID": "83013"
 }
