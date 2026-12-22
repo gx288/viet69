@@ -1,5 +1,5 @@
 {
-  "DOMAIN": "https://viet69.limo",
+  "DOMAIN": "https://viet69.be",
   "NUM_THREADS": 20,
   "LIMIT_PAGES_NO_NEW": 10,
   "DETAIL_DELAY": 1,
@@ -11,6 +11,6 @@
   ],
   "CREDENTIALS_FILE": "credentials.json",
   "SHEET_ID": "1RWAd7HrgnzfRK9PpD5Zy7OHwMv6mfQh17jvqNWGHsaU",
-  "PROXY": "http://13.59.172.95:3128",
-  "LAST_CHECKPOINT_ID": "83150"
+  "PROXY": "http://54.187.172.235:3128",
+  "LAST_CHECKPOINT_ID": "83159"
 }
