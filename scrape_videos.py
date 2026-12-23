@@ -1,3 +1,4 @@
+from card_stats import card_stats
 import json
 from curl_cffi import requests
 from bs4 import BeautifulSoup
@@ -155,18 +156,6 @@ checkpoint_hit = False
 ignore_checkpoint = False
 successful_pages = set()
 
-def convert_views(views_str):
-    """Convert views string (e.g., '128.67K', '1.5M') to integer."""
-    views_str = views_str.lower().replace(',', '')
-    try:
-        if 'k' in views_str:
-            return int(float(views_str.replace('k', '')) * 1000)
-        elif 'm' in views_str:
-            return int(float(views_str.replace('m', '')) * 1000000)
-        return int(views_str)
-    except:
-        return 0
-
 def scrape_page(page_num):
     """Scrape data from a single page."""
     global total_pages_scraped, stop_scraping, checkpoint_hit, successful_pages
@@ -216,15 +205,6 @@ def scrape_page(page_num):
                 img_elem = item.find('img')
                 thumbnail = urljoin(DOMAIN, img_elem.get('src')) if img_elem else ''
                 
-                views_elem = item.find('span', class_='views')
-                views = convert_views(views_elem.find('i', class_='count').text) if views_elem and views_elem.find('i', class_='count') else 0
-                
-                comments_elem = item.find('span', class_='comments')
-                comments = int(comments_elem.find('i', class_='count').text) if comments_elem and comments_elem.find('i', class_='count') else 0
-                
-                likes_elem = item.find('span', class_='dp-post-likes')
-                likes = int(likes_elem.find('i', class_='count').text) if likes_elem and likes_elem.find('i', class_='count') else 0
-                
                 date_elem = item.find('time', class_='entry-date')
                 date = date_elem.get('datetime') if date_elem else ''
                 
@@ -241,9 +221,7 @@ def scrape_page(page_num):
                     'title': title,
                     'link': link,
                     'thumbnail': thumbnail,
-                    'views': views,
-                    'comments': comments,
-                    'likes': likes,
+                    **card_stats(item),
                     'date': date,
                     'author': author,
                     'summary': summary
@@ -525,7 +503,7 @@ def main():
     # Merge and override data
     with data_lock:
         for item in all_video_data:
-            existing_dict[item['id']] = item  # Override if exists, add if new
+            existing_dict.setdefault(item['id'], {}).update(item)
         
         unique_data = list(existing_dict.values())
         logger.info(f"Total: scraped {total_pages_scraped} pages, updated/added {len(all_video_data)} items, {len(unique_data)} total items")
