@@ -149,7 +149,9 @@ def scrape_pages(max_pages=None, early_stop=True):
     options.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36')
     options.add_argument('--disable-blink-features=AutomationControlled')
 
+    options.page_load_strategy = 'eager'
     driver = webdriver.Chrome(options=options)
+    driver.set_page_load_timeout(45)
     wait = WebDriverWait(driver, 20)
 
     # ─── ĐỌC CẤU HÌNH CONFIG ───
@@ -172,7 +174,15 @@ def scrape_pages(max_pages=None, early_stop=True):
 
     while True:
         print(f"\n🚀 Trang {page_number}: {current_url}")
-        driver.get(current_url)
+        for attempt in range(3):
+            try:
+                driver.get(current_url)
+                break
+            except TimeoutException:
+                if attempt == 2:
+                    driver.quit()
+                    raise
+                time.sleep(5 * (attempt + 1))
         time.sleep(5)
 
         # ─── KIỂM TRA REDIRECT Ở TRANG ĐẦU TIÊN ───

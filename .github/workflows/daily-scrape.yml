@@ -12,12 +12,21 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  group: scrape-writes-${{ github.ref }}
+  queue: max
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
     - name: Checkout repo
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        ref: ${{ github.ref_name }}
 
     - name: Set up Python
       uses: actions/setup-python@v5
@@ -44,12 +53,7 @@ jobs:
 
     - name: Commit and push data.txt
       run: |
-        git config --local user.email "action@github.com"
-        git config --local user.name "GitHub Action"
-        git add data.txt config.json
-        git commit -m "Daily update: data.txt $(date +%Y-%m-%d)" || echo "No changes"
-        git pull --rebase
-        git push
+        bash .github/publish.sh "Daily update: data.txt $(date +%Y-%m-%d)" data.txt config.json
 
     - name: Upload temp CSV as artifact
       uses: actions/upload-artifact@v4

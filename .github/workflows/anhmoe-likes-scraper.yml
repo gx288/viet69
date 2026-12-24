@@ -10,6 +10,10 @@ on:
         required: false
         default: 'all'
 
+concurrency:
+  group: scrape-writes-${{ github.ref }}
+  queue: max
+
 jobs:
   scrape-likes:
     runs-on: ubuntu-latest
@@ -21,6 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -53,13 +58,4 @@ jobs:
 
       - name: Commit and push videos_likes.json (if changed)
         run: |
-          git config --global user.name "GitHub Actions Bot"
-          git config --global user.email "actions@github.com"
-          git add anhmoe/videos_likes.json || true
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Update top likes data - $(date +'%Y-%m-%d %H:%M')"
-            git pull --rebase origin ${{ github.ref_name }} || { git rebase --abort; git pull origin ${{ github.ref_name }} --no-edit; }
-            git push origin HEAD:${{ github.ref_name }}
-          fi
+          bash .github/publish.sh "Update top likes data - $(date +'%Y-%m-%d %H:%M')" anhmoe/videos_likes.json
