@@ -11,6 +11,6 @@
   ],
   "CREDENTIALS_FILE": "credentials.json",
   "SHEET_ID": "1RWAd7HrgnzfRK9PpD5Zy7OHwMv6mfQh17jvqNWGHsaU",
-  "PROXY": "http://192.236.247.103:10808",
-  "LAST_CHECKPOINT_ID": "83370"
+  "PROXY": "http://63.151.67.7:8080",
+  "LAST_CHECKPOINT_ID": "83385"
 }
